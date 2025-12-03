@@ -41,6 +41,14 @@ export const setDetail = createAsyncThunk(
   async (data) => data
 );
 
+export const clearCart = createAsyncThunk("cart/clearCart", async () => {
+  const cartRes = await axios.get("/carts");
+  await Promise.all(
+    cartRes.data.map((item) => axios.delete(`/carts/${item.id}`))
+  );
+  return [];
+});
+
 // Helper
 const getCartThunk = async () => {
   const res = await axios.get("/carts");
@@ -113,7 +121,12 @@ const cartSlice = createSlice({
       // setDetail
       .addCase(setDetail.fulfilled, (state, action) => {
         state.dataEdit = action.payload;
-      });
+      })
+      // clearCart
+      .addCase(clearCart.fulfilled, (state) => {
+        state.data = [];
+      })
+      .addCase(clearCart.rejected, setRejected);
   },
 });
 
