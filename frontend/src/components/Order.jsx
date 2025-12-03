@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
-import { Col, ListGroup } from "react-bootstrap";
+import { Col, ListGroup, Button } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { getCart, setDetail } from "../features/CartSlice.js";
+import { getCart, setDetail, clearCart } from "../features/CartSlice.js";
 import TotalCart from "./TotalCart.jsx";
 import CartModal from "./CartModal.jsx";
 
@@ -15,10 +15,24 @@ const Order = () => {
   useEffect(() => {
     dispatch(getCart());
   }, [dispatch]);
+
+  const handleClearCart = () => {
+    if (window.confirm("Are you sure you want to clear all items from the cart?")) {
+      dispatch(clearCart());
+    }
+  };
+
   return (
     <>
       <Col md={3} className="mb-5 pb-5">
-        <h4>Order List</h4>
+        <div className="d-flex justify-content-between align-items-center">
+          <h4>Order List</h4>
+          {carts && carts.length > 0 && (
+            <Button variant="outline-danger" size="sm" onClick={handleClearCart}>
+              Clear
+            </Button>
+          )}
+        </div>
         {error ? error : ""}
         <hr />
         <ListGroup variant="flush">
