@@ -1,7 +1,7 @@
 import { Col, ListGroup } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  categorySelectors,
+  selectAllCategory,
   getAllCategory,
 } from "../features/CategorySlice.js";
 import { useEffect, useState } from "react";
@@ -13,7 +13,7 @@ import { getProduct, getProductByCategory } from "../features/ProductSlice.js";
 
 const Category = () => {
   const dispatch = useDispatch();
-  const category = useSelector(categorySelectors.selectAll);
+  const category = useSelector(selectAllCategory);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
