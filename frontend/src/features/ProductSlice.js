@@ -14,6 +14,14 @@ export const getProductByCategory = createAsyncThunk(
   }
 );
 
+export const searchProducts = createAsyncThunk(
+  "product/searchProducts",
+  async (searchTerm) => {
+    const response = await axios.get(`/products?q=${searchTerm}`);
+    return response.data;
+  }
+);
+
 const productSlice = createSlice({
   name: "product",
   initialState: {
@@ -51,6 +59,22 @@ const productSlice = createSlice({
         state.error = null;
       })
       .addCase(getProductByCategory.rejected, (state, action) => {
+        state.error = action.error.message;
+        state.loading = false;
+        state.data = null;
+      })
+      // search products
+      .addCase(searchProducts.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+        state.data = null;
+      })
+      .addCase(searchProducts.fulfilled, (state, action) => {
+        state.data = action.payload;
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(searchProducts.rejected, (state, action) => {
         state.error = action.error.message;
         state.loading = false;
         state.data = null;
